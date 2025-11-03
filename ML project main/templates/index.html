@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GDP Predictor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: "C:\Users\meghana_28\Downloads\mlbg.jpg";
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      height: 100vh;
+      color:rgb(14, 44, 192);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    form {
+      background: rgba(151, 86, 160, 0.6);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    h3 {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+<body>
+  <form action="/predict" method="post">
+    <h2>GDP per Capita Prediction</h2>
+    <p>Exports Share: <input type="text" name="exports" /></p>
+    <p>Government Expenditure: <input type="text" name="gov_exp" /></p>
+    <p>Trade Share: <input type="text" name="trade_share" /></p>
+    <p>Inflation: <input type="text" name="inflation" /></p>
+    <p>Previous Year GDP per Capita: <input type="text" name="gdp_lag1" /></p>
+    <p><input type="submit" value="Predict" /></p>
+    <h3>{{ prediction_text }}</h3>
+  </form>
+</body>
+</html>
